@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Ishika, Will You Be My Valentine? 💖</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background: #ffb6d9;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    h1 {
+      margin-top: 60px;
+      font-size: 42px;
+      color: white;
+      text-shadow: 2px 2px 6px #ff4d6d;
+    }
+
+    p {
+      color: white;
+      font-size: 20px;
+      margin: 10px 20px;
+    }
+
+    img {
+      width: 280px;
+      border-radius: 20px;
+      margin-top: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    video {
+      width: 300px;
+      border-radius: 20px;
+      margin-top: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    button {
+      padding: 15px 35px;
+      font-size: 22px;
+      margin: 20px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s;
+      position: relative;
+      z-index: 10;
+    }
+
+    #yes {
+      background-color: #ff4d6d;
+      color: white;
+    }
+
+    #yes:hover {
+      transform: scale(1.1);
+    }
+
+    #no {
+      background-color: #6c757d;
+      color: white;
+      position: absolute;
+      z-index: 10;
+    }
+
+    .heart {
+      position: fixed;
+      top: -10px;
+      font-size: 24px;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(110vh); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Ishika, Will you be my Valentine? 💘</h1>
+  <p>Choose wisely 😡</p>
+
+  <!-- FIRST IMAGE -->
+  <img src="cat-cat-meme.gif" alt="Cute meme cat">
+
+  <br>
+
+  <button id="yes" onclick="showLove()">Yes 🫠🥰</button>
+  <button id="no">No 🤬</button>
+
+  <script>
+    const noBtn = document.getElementById('no');
+    let speed = 1;
+
+    function moveButton() {
+      const x = Math.random() * (window.innerWidth - 120);
+      const y = Math.random() * (window.innerHeight - 120);
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+    }
+
+    noBtn.addEventListener('mouseover', () => {
+      moveButton();
+      speed += 0.4;
+      noBtn.style.transform = `scale(${1 + speed * 0.05}) rotate(${Math.random()*30-15}deg)`;
+    });
+
+    noBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      moveButton();
+    });
+
+    function showLove() {
+      document.body.innerHTML = `
+        <h1>YAYYY you just subscribed to BOYFRIEND PREMIUM 🥰</h1>
+        <p>Benefits include memes, cuddles, and lifetime emotional support 🤧</p>
+
+        <!-- SECOND VIDEO -->
+        <video autoplay loop controls>
+          <source src="cat2.mp4" type="video/mp4">
+        </video>
+      `;
+    }
+
+    setInterval(() => {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.innerHTML = '💖';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 5000);
+    }, 300);
+  </script>
+
+</body>
+</html>
